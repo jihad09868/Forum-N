@@ -1,0 +1,237 @@
+/* ========================================
+   LOGIN UI
+   ======================================== */
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100dvh;
+  width: 100%;
+  background: var(--bg-primary);
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.4s ease-out;
+}
+
+.login-container.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.login-bg-pattern {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(140, 123, 107, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(140, 123, 107, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 90%, rgba(140, 123, 107, 0.05) 0%, transparent 50%);
+}
+
+.login-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 320px;
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: popInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.login-title {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.login-error {
+  color: #d32f2f;
+  font-size: 13px;
+  text-align: center;
+  min-height: 16px;
+  font-weight: 500;
+  margin-top: -12px;
+  margin-bottom: -12px;
+  animation: shake 0.4s ease;
+}
+
+.input-float {
+  position: relative;
+  width: 100%;
+}
+
+.input-float input {
+  width: 100%;
+  height: 44px;
+  padding: 12px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  border-radius: 40px; /* Fully rounded ChatGPT style */
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: inset 0 0 0 1000px var(--bg-card); /* autofill hack */
+}
+.input-float input:focus {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1000px var(--bg-card), 0 0 0 4px rgba(140, 123, 107, 0.1);
+}
+
+.input-float label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg-card); /* Matches input bg to mask border properly */
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.input-float input:focus ~ label,
+.input-float input:not(:placeholder-shown) ~ label {
+  top: 0;
+  transform: translateY(-50%) scale(0.85);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Animated Submit Button */
+.login-submit-btn {
+  position: relative;
+  width: 100%;
+  height: 44px; /* Fixed height so success state doesn't shift */
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 40px; /* Fully rounded */
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.3s, box-shadow 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(140, 123, 107, 0.25);
+  margin-top: 4px;
+}
+.login-submit-btn:hover { background: var(--accent-hover); box-shadow: 0 4px 14px rgba(140, 123, 107, 0.25); }
+.login-submit-btn:active { box-shadow: 0 2px 8px rgba(140, 123, 107, 0.2); }
+
+.login-btn-text {
+  transition: opacity 0.2s;
+  z-index: 2;
+}
+
+.login-btn-text.text-blast {
+  animation: blastOut 0.4s forwards;
+}
+
+@keyframes blastOut {
+  0% { transform: scale(1); opacity: 1; filter: blur(0px); }
+  50% { transform: scale(1.5); opacity: 0.8; filter: blur(2px); }
+  100% { transform: scale(3); opacity: 0; filter: blur(8px); visibility: hidden; }
+}
+
+/* Custom Pure Center Rotation Loader */
+.custom-loader-wrapper {
+  position: absolute;
+  top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%); /* Removed double-scaling */
+  opacity: 0;
+  animation: fadeInLoader 0.2s forwards;
+  animation-delay: 0.3s; /* show after text blasts out */
+}
+
+@keyframes fadeInLoader {
+  to { opacity: 1; }
+}
+
+.custom-loader {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  transform-origin: center center;
+  animation: spin 1s linear infinite;
+  scale: 0.35;
+}
+
+.custom-loader span {
+  position: absolute;
+  width: 4px;
+  height: 22px;
+  background: #ffffff;
+  border-radius: 4px;
+  top: 50%;
+  left: 50%;
+  transform-origin: 50% 100%;
+}
+
+.custom-loader span:nth-child(1){  transform:translate(-50%,-100%) rotate(0deg); }
+.custom-loader span:nth-child(2){  transform:translate(-50%,-100%) rotate(30deg); }
+.custom-loader span:nth-child(3){  transform:translate(-50%,-100%) rotate(60deg); }
+.custom-loader span:nth-child(4){  transform:translate(-50%,-100%) rotate(90deg); }
+.custom-loader span:nth-child(5){  transform:translate(-50%,-100%) rotate(120deg); }
+.custom-loader span:nth-child(6){  transform:translate(-50%,-100%) rotate(150deg); }
+.custom-loader span:nth-child(7){  transform:translate(-50%,-100%) rotate(180deg); }
+.custom-loader span:nth-child(8){  transform:translate(-50%,-100%) rotate(210deg); }
+.custom-loader span:nth-child(9){  transform:translate(-50%,-100%) rotate(240deg); }
+.custom-loader span:nth-child(10){ transform:translate(-50%,-100%) rotate(270deg); }
+.custom-loader span:nth-child(11){ transform:translate(-50%,-100%) rotate(300deg); }
+.custom-loader span:nth-child(12){ transform:translate(-50%,-100%) rotate(330deg); }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Verified Tick Animation */
+.login-success-tick {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tick-path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: drawTick 0.3s ease-out forwards;
+}
+
+@keyframes drawTick {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes spinStep { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+@keyframes popInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+}
+
+/* Overrides for requested tweaks */
+.input-float label { background: var(--bg-primary) !important; }
+.login-container textarea, .login-container input { resize: none !important; -webkit-user-drag: none; }
+.login-submit-btn { user-select: none; -webkit-user-drag: none; }
